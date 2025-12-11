@@ -1,0 +1,491 @@
+/* #root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+} */
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.form_label {
+  display: block; /* Чтобы метка занимала всю ширину и select начинался с новой строки */
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px; /* Небольшой отступ до самого поля выбора */
+}
+
+/* Стили для самого элемента выбора <select> */
+.size_select {
+  /* Задаем фиксированную ширину, чтобы оно соответствовало макету */
+  width: 250px;
+  /* Устанавливаем высоту */
+  height: 48px;
+
+  /* Увеличиваем шрифт внутри */
+  font-size: 18px;
+
+  /* Добавляем внутренние отступы для увеличения размера поля */
+  padding: 10px 15px;
+
+  /* Делаем рамку аккуратной, как на примере */
+  border: 1px solid #ccc;
+  border-radius: 4px; /* Слегка скругляем углы */
+
+  /* Убедитесь, что фон белый */
+  background-color: white;
+
+  /* Убираем стандартные тени или неровности, если они есть */
+  /* -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none; */
+
+  cursor: pointer;
+}
+
+/* Стили для формы (если нужно отделить ее от других элементов) */
+.size_form {
+  margin-bottom: 20px;
+}
+
+.Navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: black;
+  list-style: none;
+  /* padding: 50px; */
+  margin-top: 30px;
+  margin-left: 300px;
+  margin-right: 300px;
+  height: 250px;
+}
+
+.form_label {
+  width: 470px;
+}
+
+.itemdisplay {
+  display: flex;
+  align-items: flex-start; /* Выравнивание элементов по верху */
+  gap: 50px; /* Расстояние между изображением и описанием */
+
+  /* Ограничиваем общую ширину, чтобы контент не растягивался на весь экран */
+  max-width: 1200px;
+  /* Центрируем блок по горизонтали и добавляем отступ сверху */
+  margin-top: 50px;
+  margin-left: 300px;
+  margin-right: 150px;
+  padding: 0 20px;
+}
+
+.SwoyachovskiyIMG {
+  width: 400px;
+}
+
+/* 3. ГРУППА ПРАВЫХ ЭЛЕМЕНТОВ */
+.RightMenu {
+  /* Мы используем Flexbox внутри, чтобы выровнять ссылки и иконки */
+  display: flex;
+  align-items: center;
+  /* Расстояние между элементами внутри RightMenu */
+  gap: 30px;
+  /* Убираем лишний маржин, который был на Shoes */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 4. Стили для ссылок внутри группы */
+.RightMenu .Shoes,
+.RightMenu .ItemsPage {
+  font-size: 32px;
+  /* Убираем все лишние margin/padding, теперь их контролирует gap */
+  padding: 0;
+  margin: 0;
+}
+
+.Shoes:hover {
+  color: #b21212;
+  cursor: pointer;
+}
+.ItemsPage:hover {
+  color: #b21212;
+  cursor: pointer;
+}
+
+.AboutUsPage {
+  margin: 100px;
+  padding: 100px;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  column-gap: 20px;
+  margin: 10px 0px;
+  /* overflow: hidden; */
+
+  /* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
+}
+
+.product-name {
+  margin-right: 35px;
+}
+
+.sr-spaced {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 10px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* .itemdisplay {
+  
+  display: flex;
+
+  justify-content: center;
+
+  align-items: flex-start;
+
+  gap: 40px; 
+
+
+  margin-top: 100px;
+
+
+  padding: 20px;
+
+
+} */
+
+/* App.css - ОБНОВЛЕННЫЙ itemdisplay */
+
+/* .itemdisplay { */
+/* Причина выбора Flexbox: Удобно для создания макета "Две колонки" */
+/* display: flex; */
+
+/* Выравниваем элементы сверху */
+/* align-items: flex-start; */
+
+/* Расстояние между колонками (описание и изображения) */
+/* gap: 60px; */
+
+/* Центрируем весь блок itemdisplay на странице */
+/* Теперь, когда у ImgsOnItemPage есть фиксированная ширина (920px), мы можем центрировать родителя */
+/* max-width: 1500px; */
+/* margin: 100px auto 50px 120px;  */
+/* Сверху 100px, снизу 50px, по бокам auto для центрирования */
+/* } */
+
+/* App.css */
+
+.ImgsContainer {
+  /* Занимает примерно 60% ширины */
+  flex-basis: 65%;
+  max-width: 65%;
+}
+
+.ThumbnailsGrid {
+  display: flex;
+  justify-content: flex-start; /* Начинаем слева */
+  gap: 3px; /* Расстояние между миниатюрами */
+  width: 529px;
+}
+
+.thumbnail-img {
+  width: 130px; /* Фиксированная ширина миниатюры */
+  height: 130px; /* Фиксированная высота */
+  /* object-fit: cover; */
+  /* Обрезаем, чтобы заполнить квадрат 100x100 */
+  cursor: pointer;
+  border: 1px solid #eee;
+
+  /* 1. Плавный переход для opacity и border */
+  transition: opacity 0.3s ease, border 0.3s ease;
+  /* Убедитесь, что начальная яркость полная */
+  opacity: 1;
+
+  /* ✅ НОВОЕ: Скругление углов */
+  border-radius: 5px; /* Установите желаемое значение в пикселях */
+}
+
+/* ✅ 2. ЭФФЕКТ ЗАТЕМНЕНИЯ ПРИ НАВЕДЕНИИ (.thumbnail-img:hover) */
+.thumbnail-img:hover {
+  /* Снижаем прозрачность до 70%, чтобы создать эффект затемнения */
+  opacity: 0.7;
+  /* Не меняем границу, чтобы эффект был только на затемнении */
+  border: 1px solid #eee;
+}
+
+/* ✅ 3. АКТИВНАЯ ОБВОДКА (thumbnail-img.active) */
+.thumbnail-img.active {
+  /* Убедитесь, что активная картинка не затемняется */
+  opacity: 1;
+  /* Делаем рамку темной и толстой */
+  border: 2px solid black;
+}
+
+.main-product-image {
+  width: 529px;
+  height: 529px;
+  /* object-fit: contain; */
+  /* Используем contain, чтобы не обрезать картинку */
+}
+.MainImageWrapper {
+  width: 529px;
+  height: 529px;
+  margin-bottom: 20px;
+}
+
+/* .description { */
+/* Задаем фиксированную ширину для описания, чтобы оно не было слишком узким или слишком широким */
+/* width: 530px; */
+/* padding-top: 20px;  */
+/* Небольшой отступ сверху, чтобы выровнять по центру сетки */
+/* background-color: #888; */
+/* } */
+
+/* Добавляем стили для текста */
+/* .description h1 {
+  font-size: 2em;
+  margin-bottom: 10px;
+} */
+
+.description {
+  /* Занимает оставшуюся ширину */
+  flex-basis: 55%;
+  max-width: 55%;
+  /* Убираем background-color: #888; */
+  /* Убираем width: 530px; — используем flex-basis */
+  padding-top: 0; /* Убираем лишний padding сверху */
+}
+
+/* Добавляем стили для текста */
+.description h1 {
+  font-size: 2.2em;
+  margin-bottom: 10px;
+}
+
+.description p {
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* .description p {
+  margin-bottom: 25px;
+  line-height: 1.6;  */
+/* Улучшаем читаемость текста описания */
+/* } */
+
+/* 
+.ImgsOnItemPage {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1000px;
+} */
+
+/* App.css - Добавляем стили для сетки изображений */
+
+.ImgsOnItemPage {
+  /* ✅ Причина выбора Grid: Идеально для двумерных раскладок (2x2, 3x3) */
+  display: grid;
+
+  /* Создаем 2 одинаковые колонки */
+  grid-template-columns: 1fr 1fr;
+
+  /* Расстояние между изображениями */
+  gap: 20px;
+
+  /* Максимальная ширина контейнера для изображений (для двух колонок 450px + 450px + 20px gap) */
+  width: 970px;
+
+  /* Сбрасываем старый max-width, который вы ставили: */
+  /* max-width: 1000px; */
+}
+
+.item-image-grid {
+  /* Делаем все изображения одинакового размера, чтобы сетка была ровной */
+  width: 100%; /* Заполняем 100% ширины ячейки */
+  height: 500px;
+
+  /* Свойство для лучшего отображения в контейнере */
+  object-fit: cover;
+
+  border: 1px solid #ccc;
+  border-radius: 5px; /* Немного скругляем углы */
+}
+
+/* Дополнительно: уберите отступы у самой картинки, если они есть */
+.itemImage {
+  display: flex;
+  justify-content: center;
+  width: 276px;
+  height: 368px;
+}
+
+/* App.css */
+
+.Global-Footer {
+  /* Прикрепляем к нижней части окна просмотра */
+  /* position: fixed; */
+  bottom: 0;
+  left: 0;
+  width: 100%;
+
+  /* Стилизация (пример) */
+  /* background-color: #333; */
+  color: rgb(179, 43, 43);
+  padding: 10px 0;
+  text-align: center;
+  z-index: 100; /* Гарантируем, что он поверх другого контента */
+}
+
+.AboutUs-Button {
+  /* Стили для кнопки */
+  padding: 8px 15px;
+  /* background-color: #555; */
+  color: black;
+  border: none;
+  cursor: pointer;
+}
+
+/* ----------------------------------- */
+/* 1. STYLES FOR SIZE SELECT (ChooseSize) */
+/* ----------------------------------- */
+
+/* Styles for the "Size" label */
+.form_label {
+  display: block; /* Makes the label take up full width */
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 5px; /* Small space before the select field */
+  font-weight: 500;
+}
+
+/* Styles for the <select> element itself */
+.size_select {
+  width: 250px; /* Fixed width as seen in the example */
+  height: 48px; /* Fixed height for consistency */
+  font-size: 16px;
+  padding: 10px 15px;
+  border: 1px solid #ccc; /* Border color */
+  border-radius: 4px; /* Rounded corners */
+  background-color: white;
+  cursor: pointer;
+
+  /* Resetting default browser styling */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* ----------------------------------- */
+/* 2. STYLES FOR QUANTITY INPUT (AddAmountOfItem) */
+/* ----------------------------------- */
+
+.quantity-wrapper {
+  margin-top: 20px; /* Space between Size and Quantity */
+  margin-bottom: 20px;
+}
+
+.quantity-label {
+  /* Uses the same styles as .form_label for consistency */
+  display: block;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.quantity-input-box {
+  display: flex; /* Crucial for placing elements in a row */
+  width: 120px; /* Overall width */
+  height: 48px; /* Fixed height for the entire box */
+  border: 1px solid #ccc; /* Single border around the whole unit */
+  border-radius: 4px; /* Rounded corners for the unit */
+  overflow: hidden; /* Ensures internal elements don't show their own borders too much */
+}
+
+.quantity-button {
+  /* Styles for the +/- buttons */
+  flex-shrink: 0;
+  width: 40px;
+  height: 100%;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 400;
+  color: #333;
+  transition: background-color 0.2s;
+  user-select: none;
+  padding: 0;
+}
+
+.quantity-button:hover:not(:disabled) {
+  background-color: #f0f0f0;
+}
+
+.quantity-button:disabled {
+  cursor: not-allowed;
+  color: #ccc;
+  opacity: 0.6;
+}
+
+.quantity-input-field {
+  /* Styles for the central number input */
+  flex-grow: 1; /* Takes up the space between the buttons */
+  width: 100%;
+  height: 100%;
+  border: none; /* Crucial: removes the input's own borders */
+  text-align: center;
+  font-size: 18px;
+  padding: 0;
+  margin: 0;
+
+  /* Hiding spin buttons in Firefox */
+  -moz-appearance: textfield;
+}
+
+/* Hiding spin buttons in Chrome/Safari */
+.quantity-input-field::-webkit-outer-spin-button,
+.quantity-input-field::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
