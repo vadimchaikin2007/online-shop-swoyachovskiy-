@@ -27,9 +27,33 @@ function LiveSearchBar() {
     // Устанавливаем таймер
     const handler = setTimeout(async () => {
       try {
-        // Отправляем запрос с лимитом, используя API, который мы настроили в server.js
         const response = await axios.get(`${BASE_URL}?search=${query}&limit=8`);
-        setSuggestions(response.data);
+
+        // ==========================================================
+        // НОВОЕ: СОРТИРОВКА ПО РЕЛЕВАНТНОСТИ НА ФРОНТЕНДЕ
+        // ==========================================================
+        const rawSuggestions = response.data;
+        const queryLower = query.toLowerCase();
+
+        const sortedSuggestions = rawSuggestions.sort((a, b) => {
+          const aNameLower = a.name.toLowerCase();
+          const bNameLower = b.name.toLowerCase();
+
+          // 1. Приоритет: Товары, имя которых начинается на введенный запрос (query)
+          const aStarts = aNameLower.startsWith(queryLower);
+          const bStarts = bNameLower.startsWith(queryLower);
+
+          if (aStarts && !bStarts) return -1; // a идет первым (a начинается, b — нет)
+          if (!aStarts && bStarts) return 1; // b идет первым (b начинается, a — нет)
+
+          // 2. Второе: Если оба начинаются на запрос, или оба не начинаются,
+          // сортируем их просто по алфавиту
+          return aNameLower.localeCompare(bNameLower);
+        });
+        // ==========================================================
+
+        // Устанавливаем отсортированные подсказки
+        setSuggestions(sortedSuggestions);
       } catch (error) {
         console.error("Ошибка при получении подсказок:", error);
         setSuggestions([]);
