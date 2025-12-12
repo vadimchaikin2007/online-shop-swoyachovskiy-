@@ -8,7 +8,7 @@ import { v2 as cloudinary } from "cloudinary";
 // =================================================================
 const MONGO_URI =
   "mongodb+srv://vadimchaikin2022_db_user:KUSxFzGCStbn2P4G@cluster0.prkfdil.mongodb.net/?appName=Cluster0";
-const PORT = 4031;
+const PORT = 4032;
 
 // =================================================================
 // 0.5. КОНФИГУРАЦИЯ Cloudinary

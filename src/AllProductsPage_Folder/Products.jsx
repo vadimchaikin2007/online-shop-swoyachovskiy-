@@ -12,7 +12,7 @@ function Products() {
   // 2. Хук useEffect для выполнения запроса
   useEffect(() => {
     // Указываем правильный адрес и порт бэкенда!
-    const API_URL = "http://localhost:4031/api/products";
+    const API_URL = "http://localhost:4032/api/products";
 
     axios
       .get(API_URL)

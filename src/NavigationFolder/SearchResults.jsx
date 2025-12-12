@@ -23,7 +23,7 @@ function SearchResults() {
     setError(null);
 
     // Используем готовый роут поиска из бэкенда!
-    const API_URL = `http://localhost:4031/api/products?search=${query}`;
+    const API_URL = `http://localhost:4032/api/products?search=${query}`;
 
     axios
       .get(API_URL)

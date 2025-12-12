@@ -20,7 +20,7 @@ function ItemPage() {
 
   useEffect(() => {
     // Запрос конкретного товара по его ID
-    const API_URL = `http://localhost:4031/api/products/${id}`;
+    const API_URL = `http://localhost:4032/api/products/${id}`;
 
     axios
       .get(API_URL)

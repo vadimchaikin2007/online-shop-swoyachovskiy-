@@ -20,7 +20,7 @@ function Shoes() {
   useEffect(() => {
     // Указываем правильный адрес и порт бэкенда!
     // const API_URL = "http://localhost:4029/api/products/shoes";
-    const API_URL = "http://localhost:4031/api/products?search=Кроссовки";
+    const API_URL = "http://localhost:4032/api/products?search=Кроссовки";
 
     axios
       .get(API_URL)
