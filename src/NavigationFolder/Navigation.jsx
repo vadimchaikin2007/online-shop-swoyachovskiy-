@@ -1,6 +1,7 @@
 // Navigation.jsx
 
 import { Link } from "react-router-dom";
+
 // import SearchBar from "./SearchBar"; // <-- 1. Импортируем SearchBar
 import LiveSearchBar from "./LiveSearchBar";
 function Navigation() {

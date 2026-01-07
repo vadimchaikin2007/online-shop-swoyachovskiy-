@@ -112,6 +112,38 @@
   padding: 0 20px;
 }
 
+.ImgsContainer {
+  /* Занимает примерно 60% ширины */
+  flex-basis: 65%;
+  max-width: 65%;
+}
+
+.ImgsContainer {
+  /* Занимает примерно 60% ширины */
+  flex-basis: 65%;
+  max-width: 65%;
+}
+
+.description {
+  /* Занимает оставшуюся ширину */
+  flex-basis: 55%;
+  max-width: 55%;
+  /* Убираем background-color: #888; */
+  /* Убираем width: 530px; — используем flex-basis */
+  padding-top: 0; /* Убираем лишний padding сверху */
+}
+
+/* Добавляем стили для текста */
+.description h1 {
+  font-size: 2.2em;
+  margin-bottom: 10px;
+}
+
+.description p {
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
 .SwoyachovskiyIMG {
   width: 400px;
 }
@@ -215,12 +247,6 @@
 
 /* App.css */
 
-.ImgsContainer {
-  /* Занимает примерно 60% ширины */
-  flex-basis: 65%;
-  max-width: 65%;
-}
-
 .ThumbnailsGrid {
   display: flex;
   justify-content: flex-start; /* Начинаем слева */
@@ -286,26 +312,6 @@
   font-size: 2em;
   margin-bottom: 10px;
 } */
-
-.description {
-  /* Занимает оставшуюся ширину */
-  flex-basis: 55%;
-  max-width: 55%;
-  /* Убираем background-color: #888; */
-  /* Убираем width: 530px; — используем flex-basis */
-  padding-top: 0; /* Убираем лишний padding сверху */
-}
-
-/* Добавляем стили для текста */
-.description h1 {
-  font-size: 2.2em;
-  margin-bottom: 10px;
-}
-
-.description p {
-  margin-bottom: 20px;
-  line-height: 1.6;
-}
 
 /* .description p {
   margin-bottom: 25px;
@@ -480,7 +486,7 @@
   margin: 0;
 
   /* Hiding spin buttons in Firefox */
-  -moz-appearance: textfield;
+  /* -moz-appearance: textfield;  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!*/
 }
 
 /* Hiding spin buttons in Chrome/Safari */
