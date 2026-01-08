@@ -1,11 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import API from "../api";
 import SearchSuggestionItem from "./SearchSuggestionItem"; // Создадим на следующем шаге
 
-// Установите правильный порт вашего бэкенда
-const API_PORT = 4032;
-const BASE_URL = `http://localhost:${API_PORT}/api/products`;
 const DEBOUNCE_DELAY = 300; // Задержка в миллисекундах перед отправкой запроса
 
 function LiveSearchBar() {
@@ -27,7 +24,12 @@ function LiveSearchBar() {
     // Устанавливаем таймер
     const handler = setTimeout(async () => {
       try {
-        const response = await axios.get(`${BASE_URL}?search=${query}&limit=8`);
+        const response = await API.get("/products", {
+          params: {
+            search: query,
+            limit: 8,
+          },
+        });
 
         // ==========================================================
         // НОВОЕ: СОРТИРОВКА ПО РЕЛЕВАНТНОСТИ НА ФРОНТЕНДЕ
@@ -90,7 +92,6 @@ function LiveSearchBar() {
     <form
       onSubmit={handleGeneralSearch}
       className="live-search-bar"
-      style={{ position: "relative" }}
       onBlur={() => setTimeout(() => setIsFocused(false), 150)} // Задержка, чтобы успел сработать клик по подсказке
       onFocus={() => setIsFocused(true)}
     >
@@ -104,7 +105,7 @@ function LiveSearchBar() {
 
       {/* Выпадающий список с результатами */}
       {showDropdown && (
-        <div className="search-dropdown" style={dropdownStyles}>
+        <div className="search-dropdown">
           {suggestions.length > 0
             ? suggestions.map((product) => (
                 // Используем компонент, который мы создадим далее
@@ -133,19 +134,3 @@ function LiveSearchBar() {
 }
 
 export default LiveSearchBar;
-
-// Временные стили для демонстрации (перенесите их в ваш CSS файл!)
-const dropdownStyles = {
-  position: "absolute",
-  top: "100%",
-  left: 0,
-  zIndex: 1000,
-  width: "350px",
-  maxHeight: "400px",
-  overflowY: "auto",
-  backgroundColor: "white",
-  border: "1px solid #ddd",
-  boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
-  marginTop: "5px",
-  borderRadius: "4px",
-};

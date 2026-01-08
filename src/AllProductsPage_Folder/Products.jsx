@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
-import "../App.css";
+import "./AllProducts.css";
 import ProductCard from "./ProductCard"; // Импортируем новый компонент
+import API from "../api";
 
 function Products() {
   // 1. Оставляем только состояния, связанные с загрузкой и списком товаров
@@ -11,11 +11,7 @@ function Products() {
 
   // 2. Хук useEffect для выполнения запроса
   useEffect(() => {
-    // Указываем правильный адрес и порт бэкенда!
-    const API_URL = "http://localhost:4032/api/products";
-
-    axios
-      .get(API_URL)
+    API.get("/products") // Просто пишем хвостик роута
       .then((response) => {
         // Если запрос успешен (статус 200 OK)
         setProducts(response.data);

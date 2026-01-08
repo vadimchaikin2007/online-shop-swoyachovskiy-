@@ -1,0 +1,95 @@
+.Navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem; /* Используем rem вместо жестких 10rem */
+  height: auto; /* Убираем фиксированные 15rem, пусть высота зависит от контента */
+  min-height: 100px;
+  list-style: none;
+}
+
+.SwoyachovskiyIMG {
+  width: clamp(150px, 15vw, 300px); /* Логотип будет плавно уменьшаться */
+  margin-left: 0;
+}
+
+.RightMenu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-grow: 1; /* Позволяет этой части навигации дышать */
+  justify-content: flex-end;
+  margin-right: 0;
+}
+
+/* 4. Стили для ссылок внутри группы */
+.RightMenu .Shoes,
+.RightMenu .ItemsPage {
+  font-size: 2rem;
+  /* Убираем все лишние margin/padding, теперь их контролирует gap */
+  padding: 0;
+  margin: 0;
+}
+
+.Shoes:hover {
+  color: #b21212;
+  cursor: pointer;
+}
+.ItemsPage:hover {
+  color: #b21212;
+  cursor: pointer;
+}
+
+.AboutUsPage {
+  margin: 6.25rem;
+  padding: 6.25rem;
+}
+
+/* Контейнер всей формы поиска */
+.live-search-bar {
+  position: relative;
+  flex-grow: 1; /* Поиск будет забирать всё свободное место в центре */
+  max-width: 400px; /* Но не растянется больше чем на 400px */
+  min-width: 150px; /* И не сожмется в ноль */
+}
+
+.live-search-bar input {
+  width: 100%;
+  padding: 10px 40px 10px 15px; /* Оставляем место под иконку лупы справа */
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 1rem;
+}
+
+.live-search-bar button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Выпадающий список подсказок */
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0; /* Растягивается точно по ширине инпута */
+  z-index: 1000;
+  background-color: white;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-top: 8px;
+  border-radius: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.no-results-message {
+  padding: 15px;
+  color: #666;
+  font-size: 0.9rem;
+}
