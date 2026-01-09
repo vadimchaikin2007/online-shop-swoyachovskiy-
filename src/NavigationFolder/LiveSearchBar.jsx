@@ -1,135 +1,138 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../api";
-import SearchSuggestionItem from "./SearchSuggestionItem"; // Создадим на следующем шаге
+import SearchSuggestionItem from "./SearchSuggestionItem";
 
-const DEBOUNCE_DELAY = 300; // Задержка в миллисекундах перед отправкой запроса
+const DEBOUNCE_DELAY = 300;
 
 function LiveSearchBar() {
+  const detailsRef = useRef(null);
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState([]);
-  const [isFocused, setIsFocused] = useState(false); // Для отслеживания фокуса
+  const [isOpen, setIsOpen] = useState(false); // Новое состояние для блокировки скролла
   const navigate = useNavigate();
 
-  // =================================================================
-  // ЛОГИКА DEBOUNCING (Задержка запроса)
-  // =================================================================
   useEffect(() => {
-    // Если запрос пустой, очищаем подсказки и выходим
     if (query.trim() === "") {
       setSuggestions([]);
       return;
     }
 
-    // Устанавливаем таймер
     const handler = setTimeout(async () => {
       try {
         const response = await API.get("/products", {
-          params: {
-            search: query,
-            limit: 8,
-          },
+          params: { search: query, limit: 8 },
         });
-
-        // ==========================================================
-        // НОВОЕ: СОРТИРОВКА ПО РЕЛЕВАНТНОСТИ НА ФРОНТЕНДЕ
-        // ==========================================================
-        const rawSuggestions = response.data;
-        const queryLower = query.toLowerCase();
-
-        const sortedSuggestions = rawSuggestions.sort((a, b) => {
-          const aNameLower = a.name.toLowerCase();
-          const bNameLower = b.name.toLowerCase();
-
-          // 1. Приоритет: Товары, имя которых начинается на введенный запрос (query)
-          const aStarts = aNameLower.startsWith(queryLower);
-          const bStarts = bNameLower.startsWith(queryLower);
-
-          if (aStarts && !bStarts) return -1; // a идет первым (a начинается, b — нет)
-          if (!aStarts && bStarts) return 1; // b идет первым (b начинается, a — нет)
-
-          // 2. Второе: Если оба начинаются на запрос, или оба не начинаются,
-          // сортируем их просто по алфавиту
-          return aNameLower.localeCompare(bNameLower);
-        });
-        // ==========================================================
-
-        // Устанавливаем отсортированные подсказки
-        setSuggestions(sortedSuggestions);
+        // Тут можно оставить вашу логику сортировки sortedSuggestions...
+        setSuggestions(response.data);
       } catch (error) {
-        console.error("Ошибка при получении подсказок:", error);
-        setSuggestions([]);
+        console.error("Ошибка подсказок:", error);
       }
-    }, DEBOUNCE_DELAY); // Ждем 300 мс
+    }, DEBOUNCE_DELAY);
 
-    // Очищаем таймер при каждом изменении ввода или при размонтировании компонента
+    return () => clearTimeout(handler);
+  }, [query]);
+
+  // Блокировка скролла при открытии
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden"; // Запрещаем прокрутку
+    } else {
+      document.body.style.overflow = "unset"; // Возвращаем прокрутку
+    }
+
+    // Чистим эффект при размонтировании компонента
     return () => {
-      clearTimeout(handler);
+      document.body.style.overflow = "unset";
     };
-  }, [query]); // Запускается при каждом изменении 'query'
+  }, [isOpen]);
 
-  // =================================================================
-  // ОБРАБОТКА ФОРМЫ (Нажатие Enter)
-  // =================================================================
-  const handleGeneralSearch = (e) => {
-    e.preventDefault();
-    if (query.trim()) {
-      // Переход на общую страницу результатов поиска
-      navigate(`/search?query=${query.trim()}`);
-      setQuery(""); // Очищаем поле
-      setSuggestions([]); // Скрываем подсказки
-      setIsFocused(false);
+  const toggleSearch = (e) => {
+    // Проверяем атрибут open у details (он меняется ДО того, как сработает событие клика на summary)
+    setIsOpen(detailsRef.current.open);
+  };
+
+  const closeSearch = () => {
+    setQuery("");
+    setSuggestions([]);
+    setIsOpen(false); // Разблокируем скролл
+    if (detailsRef.current) {
+      detailsRef.current.removeAttribute("open");
     }
   };
 
-  // Проверяем, нужно ли показывать выпадающий список
-  const showDropdown =
-    (suggestions.length > 0 && isFocused) ||
-    (query.trim() !== "" && suggestions.length === 0 && isFocused);
+  const handleGeneralSearch = (e) => {
+    e.preventDefault();
+    if (query.trim()) {
+      navigate(`/search?query=${query.trim()}`);
+      closeSearch();
+    }
+  };
 
   return (
-    // position: relative здесь критичен для правильного позиционирования выпадающего списка
-    <form
-      onSubmit={handleGeneralSearch}
-      className="live-search-bar"
-      onBlur={() => setTimeout(() => setIsFocused(false), 150)} // Задержка, чтобы успел сработать клик по подсказке
-      onFocus={() => setIsFocused(true)}
+    <details
+      className="search-modal-details"
+      ref={detailsRef}
+      onToggle={toggleSearch}
     >
-      <input
-        type="text"
-        placeholder="Поиск по товарам..."
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-      <button type="submit">🔍</button>
+      <summary className="search-trigger">
+        <span className="icon-search">🔍</span>
+      </summary>
 
-      {/* Выпадающий список с результатами */}
-      {showDropdown && (
-        <div className="search-dropdown">
-          {suggestions.length > 0
-            ? suggestions.map((product) => (
-                // Используем компонент, который мы создадим далее
-                <SearchSuggestionItem
-                  key={product.id}
-                  product={product}
-                  // При клике на item, мы переходим на страницу товара
-                  onClick={() => {
-                    navigate(`/item/${product.id}`);
-                    setQuery("");
-                    setSuggestions([]);
-                    setIsFocused(false);
-                  }}
-                />
-              ))
-            : // Если запрос введен, но результатов нет
-              query.trim() !== "" && (
-                <div className="no-results-message">
-                  К сожалению, ничего не найдено.
+      {/* Оверлей (затемнение) */}
+      <div className="search-modal-overlay" onClick={closeSearch}></div>
+
+      {/* Сама панель поиска */}
+      <div className="search-modal-content">
+        <div className="search-container-inner">
+          <form onSubmit={handleGeneralSearch} className="search-form-row">
+            <div className="input-wrapper">
+              <input
+                type="text"
+                placeholder="Поиск по товарам..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                autoFocus
+              />
+              <button type="submit" className="inner-search-btn">
+                🔍
+              </button>
+            </div>
+
+            {/* Кнопка закрытия (крестик) */}
+            <button
+              type="button"
+              className="close-search-btn"
+              onClick={closeSearch}
+            >
+              ✕
+            </button>
+          </form>
+
+          {/* Результаты живого поиска */}
+          {query.trim() !== "" && (
+            <div className="search-results-panel">
+              {suggestions.length > 0 ? (
+                <div className="suggestions-grid">
+                  {suggestions.map((product) => (
+                    <SearchSuggestionItem
+                      key={product.id}
+                      product={product}
+                      onClick={() => {
+                        navigate(`/item/${product.id}`);
+                        closeSearch();
+                      }}
+                    />
+                  ))}
                 </div>
+              ) : (
+                <div className="no-results">Ничего не найдено</div>
               )}
+            </div>
+          )}
         </div>
-      )}
-    </form>
+      </div>
+    </details>
   );
 }
 

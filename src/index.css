@@ -27,6 +27,8 @@ body {
   display: flex;
   place-items: center;
   width: 100%;
+  /* Резервирует место под скроллбар, чтобы страница не дергалась при overflow: hidden */
+  scrollbar-gutter: stable;
 }
 
 h1 {
