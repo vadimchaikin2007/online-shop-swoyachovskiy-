@@ -1,7 +1,10 @@
 // Navigation.jsx
 
 import { Link } from "react-router-dom";
-import SearchBar from "./SearchBar"; // <-- 1. Импортируем SearchBar
+import "./Navigation.css";
+
+// import SearchBar from "./SearchBar"; // <-- 1. Импортируем SearchBar
+import LiveSearchBar from "./LiveSearchBar";
 function Navigation() {
   return (
     <>
@@ -21,17 +24,17 @@ function Navigation() {
             {/* Добавляем ваши ссылки в эту группу */}
 
             {/* 2. Вставляем компонент поиска */}
-            <SearchBar />
+            <LiveSearchBar />
 
             <span className="IconProfile">👤</span>
             <span className="IconCart">🛒</span>
 
-            <Link to="/shoes" className="Shoes">
+            {/* <Link to="/shoes" className="Shoes">
               Shoes
             </Link>
             <Link to="/" className="ItemsPage">
               Items
-            </Link>
+            </Link> */}
 
             {/* Здесь должны быть иконки, если они у вас есть */}
             {/* <span className="IconSearch">🔍</span>

@@ -1,0 +1,165 @@
+.Navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem; /* Используем rem вместо жестких 10rem */
+  margin: 0px 10rem; /*Я не совсем уверен в том что это равильно скорее всего нужно будет это менять особенно при адаптации на маленткие экраны, а пока пусть будет во ттак  */
+  height: auto; /* Убираем фиксированные 15rem, пусть высота зависит от контента */
+  min-height: 100px;
+  list-style: none;
+}
+
+.SwoyachovskiyIMG {
+  width: clamp(150px, 15vw, 300px); /* Логотип будет плавно уменьшаться */
+  margin-left: 0;
+}
+
+.RightMenu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-grow: 1; /* Позволяет этой части навигации дышать */
+  justify-content: flex-end;
+  margin-right: 0;
+}
+
+/* 4. Стили для ссылок внутри группы */
+/* .RightMenu .Shoes,
+.RightMenu .ItemsPage {
+  font-size: 2rem;
+
+  padding: 0;
+  margin: 0;
+} */
+
+.Shoes:hover {
+  color: #b21212;
+  cursor: pointer;
+}
+.ItemsPage:hover {
+  color: #b21212;
+  cursor: pointer;
+}
+
+.AboutUsPage {
+  margin: 6.25rem;
+  padding: 6.25rem;
+}
+
+.icon-search {
+  font-size: 1.5625rem;
+  display: inline-block;
+  transition: all 0.2s ease; /* Добавляем плавность */
+}
+
+.icon-search:hover {
+  font-size: 1.75rem;
+  transform: scale(1.1); /* Альтернативный вариант для четкости */
+}
+
+/* 1. Скрываем стандартную иконку details */
+.search-modal-details summary {
+  list-style: none;
+  cursor: pointer;
+}
+.search-modal-details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 2. Оверлей (затемнение фона) */
+.search-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4); /* Полупрозрачный черный/серый */
+  z-index: 9998;
+}
+
+/* 3. Белая панель поиска сверху */
+.search-modal-content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  z-index: 9999;
+  padding: 20px 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Ограничиваем контент по ширине, чтобы инпут не разъезжался */
+.search-container-inner {
+  max-width: 800px; /* Размер окна поиска как на фото */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.search-form-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.input-wrapper {
+  position: relative;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.input-wrapper input {
+  width: 100%;
+  height: 45px;
+  padding: 0 15px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.inner-search-btn {
+  background: none;
+  border: none;
+  padding-right: 15px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Кнопка закрытия (крестик) */
+.close-search-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.2s;
+}
+.close-search-btn:hover {
+  color: #000;
+}
+
+/* Панель результатов под инпутом */
+.search-results-panel {
+  margin-top: 20px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Блокируем скролл основной страницы при открытом поиске */
+details[open].search-modal-details {
+  overflow: hidden;
+}

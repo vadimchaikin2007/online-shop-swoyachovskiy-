@@ -1,7 +1,7 @@
 // ItemPage.jsx
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"; // Хук для получения ID из URL
-import axios from "axios";
+import API from "../api";
 import AddToCart from "../AddToCart";
 import ChooseSize from "./ChooseSize";
 import AddAmountOfItem from "./AddAmountOfItem";
@@ -20,10 +20,8 @@ function ItemPage() {
 
   useEffect(() => {
     // Запрос конкретного товара по его ID
-    const API_URL = `http://localhost:4031/api/products/${id}`;
 
-    axios
-      .get(API_URL)
+    API.get(`/products/${id}`)
       .then((response) => {
         const productData = response.data;
         setProduct(productData);

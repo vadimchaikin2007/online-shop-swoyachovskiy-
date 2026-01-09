@@ -25,10 +25,10 @@ function ProductCard({ product }) {
     <div
       className="shop-item-inner"
       key={product.id}
-      style={{
-        padding: "15px",
-        width: "450px", // Ваш стиль
-      }}
+      // style={{
+      //   padding: "15px",
+      //   width: "450px", // Ваш стиль
+      // }}
     >
       <div className="product-media">
         {product.images && product.images.length > 0 && (
@@ -42,12 +42,7 @@ function ProductCard({ product }) {
               <img
                 src={imageSrc} // ✅ Используем готовый URL Cloudinary
                 alt={product.name}
-                style={{
-                  width: "100%",
-                  height: "400px",
-                  marginBottom: "10px",
-                  transition: "opacity 0.2s ease-in-out", // Плавный переход
-                }}
+                className="product-img"
               />
             </span>
           </Link>

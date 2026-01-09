@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import API from "../api";
 import "../App.css";
 import ProductCard from "../AllProductsPage_Folder/ProductCard";
 // Импортируем новый компонент
@@ -10,20 +10,11 @@ function Shoes() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // !!! УДАЛЯЕМ ВСЕ, ЧТО КАСАЕТСЯ HOVER-ЭФФЕКТА:
-  // const [isHovered, setIsHovered] = useState(false);
-  // const imageFolderPath = `/images/${product.name}`;
-  // const currentImage = isHovered ? product.image2 : product.image1;
-  // const imageSrc = `${imageFolderPath}/${currentImage}`;
-
   // 2. Хук useEffect для выполнения запроса
   useEffect(() => {
-    // Указываем правильный адрес и порт бэкенда!
-    // const API_URL = "http://localhost:4029/api/products/shoes";
-    const API_URL = "http://localhost:4031/api/products?search=Кроссовки";
-
-    axios
-      .get(API_URL)
+    API.get("/products", {
+      params: { search: "Кроссовки" },
+    })
       .then((response) => {
         // Если запрос успешен (статус 200 OK)
         setAllShoes(response.data);

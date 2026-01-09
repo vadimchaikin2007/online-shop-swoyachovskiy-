@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import API from "../api";
 import { useSearchParams } from "react-router-dom"; // Для чтения параметра из URL
 import ProductCard from "../AllProductsPage_Folder/ProductCard";
 
@@ -22,11 +22,9 @@ function SearchResults() {
     setLoading(true);
     setError(null);
 
-    // Используем готовый роут поиска из бэкенда!
-    const API_URL = `http://localhost:4031/api/products?search=${query}`;
-
-    axios
-      .get(API_URL)
+    API.get("/products", {
+      params: { search: query },
+    })
       .then((response) => {
         setResults(response.data);
       })

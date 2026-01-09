@@ -1,0 +1,55 @@
+.sr-spaced {
+  display: grid;
+  /* МАГИЧЕСКАЯ СТРОКА: */
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+
+  gap: 2rem; /* Отступы между товарами */
+  padding: 2rem;
+}
+
+.shop-item-inner {
+  display: flex;
+  flex-direction: column; /* Элементы идут сверху вниз */
+  height: 100%; /* Растягиваемся на всю высоту ячейки Grid */
+}
+
+.product-meta {
+  flex-grow: 1; /* Мета-данные (название) заберут ВСЁ свободное место */
+  display: flex;
+  flex-direction: column;
+}
+
+.product-name {
+  margin: 0px;
+}
+
+/* Контейнер для картинки */
+.main-image {
+  display: block;
+  width: 100%;
+  /* Фиксируем пропорции, чтобы сетка не прыгала */
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #f0f0f0; /* Фон, пока картинка грузится */
+}
+
+/* Сама картинка */
+.product-img {
+  width: 100%;
+  height: 100%; /* Теперь высота зависит от контейнера */
+  object-fit: cover; /* Ключевое свойство: обрезает края, сохраняя центр */
+  object-position: center;
+  transition: opacity 0.2s ease-in-out;
+  display: block;
+}
+
+.buy-btn {
+  margin-top: auto; /* МАГИЯ: кнопка всегда прилипает к самому низу */
+}
+
+/* Если на очень больших экранах все равно 5-6 в ряд, добавь этот ограничитель: */
+@media (min-width: 1600px) {
+  .sr-spaced {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

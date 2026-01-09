@@ -3,24 +3,16 @@ import cors from "cors";
 import mongoose from "mongoose";
 import { v2 as cloudinary } from "cloudinary";
 
-// =================================================================
-// 0. КОНФИГУРАЦИЯ БАЗЫ ДАННЫХ И ПОРТ
-// =================================================================
-const MONGO_URI =
-  "mongodb+srv://vadimchaikin2022_db_user:KUSxFzGCStbn2P4G@cluster0.prkfdil.mongodb.net/?appName=Cluster0";
-const PORT = 4031;
+// --- ИМПОРТ КОНФИГУРАЦИИ ---
+import { PORT, MONGO_URI, CLOUDINARY_CONFIG } from "./config.js";
 
 // =================================================================
-// 0.5. КОНФИГУРАЦИЯ Cloudinary
+// 0.5. КОНФИГУРАЦИЯ Cloudinary (используем данные из конфига)
 // =================================================================
-const CLOUD_NAME = "ds3vga3nu";
-const API_KEY = "423145471399159";
-const API_SECRET = "XrTMZ7guflprHwQJYopMzVFPkAk";
-const CLOUDINARY_FOLDER = ""; // Оставил пустым
 cloudinary.config({
-  cloud_name: CLOUD_NAME,
-  api_key: API_KEY,
-  api_secret: API_SECRET,
+  cloud_name: CLOUDINARY_CONFIG.cloud_name,
+  api_key: CLOUDINARY_CONFIG.api_key,
+  api_secret: CLOUDINARY_CONFIG.api_secret,
   secure: true,
 });
 
@@ -241,7 +233,7 @@ const getImageUrl = (filename) => {
   publicId = publicId.trim();
 
   // Public ID теперь должен быть гарантированно чистым
-  return `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/${CLOUDINARY_FOLDER}/${publicId}`;
+  return `https://res.cloudinary.com/${CLOUDINARY_CONFIG.cloud_name}/image/upload/${CLOUDINARY_CONFIG.folder}/${publicId}`;
 };
 
 // Хелпер: преобразует продукт из формата БД (image1, image2) в формат Фронтенда (images: [])
@@ -271,6 +263,9 @@ const transformProduct = (product) => {
 app.get("/api/products", async (req, res) => {
   const searchQuery = req.query.search;
 
+  // НОВОЕ: Читаем лимит (для живого поиска)
+  const limit = req.query.limit ? parseInt(req.query.limit) : 0;
+
   if (!isDBConnected) {
     // Режим заглушки: фильтруем и трансформируем статические данные
     let products = allProducts;
@@ -282,6 +277,12 @@ app.get("/api/products", async (req, res) => {
           p.name.toLowerCase().includes(queryLower) ||
           p.category.toLowerCase().includes(queryLower)
       );
+    }
+    // НОВОЕ для заглушки: Применяем лимит и сортируем (на случай, если БД отключена)
+    if (limit > 0) {
+      products = products
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .slice(0, limit);
     }
     // Применяем трансформацию URL-ов
     return res.json(products.map(transformProduct));
@@ -296,8 +297,18 @@ app.get("/api/products", async (req, res) => {
       };
     }
 
-    // Читаем товары из MongoDB с учетом фильтра
-    const products = await Product.find(query);
+    // Инициализируем запрос Mongoose
+    let productsQuery = Product.find(query);
+
+    // 2. Добавляем сортировку и лимит для быстрых подсказок
+    productsQuery = productsQuery.sort({ name: 1 }); // Сортируем по имени
+    if (limit > 0) {
+      productsQuery = productsQuery.limit(limit); // Применяем лимит
+    }
+
+    // Выполняем запрос
+    const products = await productsQuery.exec();
+
     // Применяем трансформацию URL-ов
     res.json(products.map(transformProduct));
   } catch (error) {

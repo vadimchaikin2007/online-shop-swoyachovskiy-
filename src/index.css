@@ -27,6 +27,8 @@ body {
   display: flex;
   place-items: center;
   width: 100%;
+  /* Резервирует место под скроллбар, чтобы страница не дергалась при overflow: hidden */
+  scrollbar-gutter: stable;
 }
 
 h1 {
@@ -63,5 +65,33 @@ button:focus-visible {
   }
   button {
     background-color: #f9f9f9;
+  }
+}
+
+html {
+  font-size: 16px; /* База: 1rem = 16px */
+}
+
+@media (max-width: 1060px) {
+  html {
+    font-size: 13px; /* Весь сайт пропорционально сжался */
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 10px; /* Еще немного сжался на планшетах */
+  }
+}
+
+@media (max-width: 520px) {
+  html {
+    font-size: 6px; /* Еще немного сжался на планшетах */
+  }
+}
+
+@media (max-width: 450px) {
+  html {
+    font-size: 5px; /* Еще немного сжался на планшетах */
   }
 }
