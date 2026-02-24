@@ -1,31 +1,31 @@
-# React + TypeScript + Vite
-
 # Swoyachovskiy E-commerce Store (Fullstack)
 
-Современный интернет-магазин одежды с интеграцией MongoDB и Cloudinary.
+[🇷🇺 Русский](#russian) | [🇺🇸 English](#english)
 
-## 🚀 Стек технологий
+---
 
-- **Frontend**: React, TypeScript, React Router, Axios.
-- **Backend**: Node.js, Express, Mongoose.
-- **Инфраструктура**: MongoDB Atlas (БД), Cloudinary (Хранение медиа), Postman (Тестирование API).
+<a name="russian"></a>
 
-## ✨ Ключевые фичи
+## 🇷🇺 Описание (RU)
 
-- **Fullstack Search**: Реализован «живой» поиск товаров через API с использованием регулярных выражений MongoDB.
-- **Image Cloud Management**: Автоматическая трансформация и оптимизация изображений через Cloudinary API перед отдачей на фронтенд.
-- **Hybrid Mode**: Сервер умеет работать в режиме "заглушки" (статические данные), если БД недоступна, что гарантирует отказоустойчивость.
+Современный интернет-магазин одежды с интеграцией **NoSQL** базы данных (**MongoDB**) и **Cloudinary**. Проект полностью переведен на **TypeScript** для обеспечения высокой надежности кода и типизации данных.
+
+### 🚀 Стек технологий
+
+- **Frontend**: React, TypeScript (TSX), Vite, Axios.
+- **Backend**: Node.js, Express, Mongoose (NoSQL).
+- **Инфраструктура**: MongoDB Atlas (Cluster0), Cloudinary, Postman.
+
+### ✨ Ключевые фичи
+
 - **Type Safety**: Полная типизация интерфейсов на фронтенде, исключающая ошибки при работе с данными.
+- **Fullstack Search**: Реализован «живой» поиск товаров через регулярные выражения MongoDB.
+- **Cloud Management**: Автоматическая оптимизация и трансформация изображений через Cloudinary API.
+- **Hybrid Mode**: Сервер поддерживает работу в режиме "заглушки", если основная база данных временно недоступна.
 
-## 🛠 Архитектурные решения
+### 📦 Как запустить
 
-- Реализован **Middleware** для CORS и обработки JSON.
-- Использована динамическая маршрутизация для категорий и страниц товаров.
-- **Data Transformation**: На стороне сервера написан хелпер `transformProduct`, который подготавливает данные из БД под формат фронтенда.
-
-## 📦 Как запустить
-
-1. Клонировать репозиторий.
-2. В папке `/backend` создать `config.js` (шаблон в проекте).
-3. Выполнить `npm install` в обеих папках (frontend/backend).
-4. Запустить `npm run dev`.
+1. **Клонировать репозиторий**:
+   ```bash
+   git clone [https://github.com/vadimchaikin2007/online-shop-swoyachovskiy-.git](https://github.com/vadimchaikin2007/online-shop-swoyachovskiy-.git)
+   ```
