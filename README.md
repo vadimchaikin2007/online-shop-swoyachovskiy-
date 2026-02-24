@@ -1,16 +1,31 @@
-# React + Vite
+# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Swoyachovskiy E-commerce Store (Fullstack)
 
-Currently, two official plugins are available:
+Современный интернет-магазин одежды с интеграцией MongoDB и Cloudinary.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Стек технологий
 
-## React Compiler
+- **Frontend**: React, TypeScript, React Router, Axios.
+- **Backend**: Node.js, Express, Mongoose.
+- **Инфраструктура**: MongoDB Atlas (БД), Cloudinary (Хранение медиа), Postman (Тестирование API).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Ключевые фичи
 
-## Expanding the ESLint configuration
+- **Fullstack Search**: Реализован «живой» поиск товаров через API с использованием регулярных выражений MongoDB.
+- **Image Cloud Management**: Автоматическая трансформация и оптимизация изображений через Cloudinary API перед отдачей на фронтенд.
+- **Hybrid Mode**: Сервер умеет работать в режиме "заглушки" (статические данные), если БД недоступна, что гарантирует отказоустойчивость.
+- **Type Safety**: Полная типизация интерфейсов на фронтенде, исключающая ошибки при работе с данными.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠 Архитектурные решения
+
+- Реализован **Middleware** для CORS и обработки JSON.
+- Использована динамическая маршрутизация для категорий и страниц товаров.
+- **Data Transformation**: На стороне сервера написан хелпер `transformProduct`, который подготавливает данные из БД под формат фронтенда.
+
+## 📦 Как запустить
+
+1. Клонировать репозиторий.
+2. В папке `/backend` создать `config.js` (шаблон в проекте).
+3. Выполнить `npm install` в обеих папках (frontend/backend).
+4. Запустить `npm run dev`.
