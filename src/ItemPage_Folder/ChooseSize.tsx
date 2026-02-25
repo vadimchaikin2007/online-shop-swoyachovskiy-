@@ -4,10 +4,11 @@ import { Component, type ChangeEvent, type FormEvent } from "react";
 interface ChooseSizeState {
   value: string;
 }
+type NoProps = Record<string, never>; //Это явно говорит TypeScript: «В этом объекте никогда не должно быть никаких ключей».
 
 // React.Component<PropsType, StateType>
-class ChooseSize extends Component<{}, ChooseSizeState> {
-  constructor(props: {}) {
+class ChooseSize extends Component<NoProps, ChooseSizeState> {
+  constructor(props: NoProps) {
     super(props);
     this.state = { value: "L" }; // Заменил "coconut" на реальный размер
 

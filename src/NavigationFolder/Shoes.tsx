@@ -1,14 +1,15 @@
-import React, { useState, useEffect } from "react";
+import  { useState, useEffect } from "react";
 import API from "../api";
+import { type Product } from "../api"; 
 import "../App.css";
 import ProductCard from "../AllProductsPage_Folder/ProductCard";
 // Импортируем новый компонент
 
 function Shoes() {
   // 1. Оставляем только состояния, связанные с загрузкой и списком товаров
-  const [allShoes, setAllShoes] = useState([]);
+  const [allShoes, setAllShoes] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   // 2. Хук useEffect для выполнения запроса
   useEffect(() => {

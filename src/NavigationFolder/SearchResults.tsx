@@ -1,40 +1,47 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import API from "../api";
 import { useSearchParams } from "react-router-dom"; // Для чтения параметра из URL
 import ProductCard from "../AllProductsPage_Folder/ProductCard";
+import { type Product } from "../api";
 
 function SearchResults() {
   const [searchParams] = useSearchParams();
   const query = searchParams.get("query"); // Получаем значение 'query' из URL
 
-  const [results, setResults] = useState([]);
+  const [results, setResults] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     // Останавливаемся, если поисковый запрос пуст
     if (!query) {
-      setResults([]);
-      setLoading(false);
+      setTimeout(() => {
+        setResults((prev) => (prev.length > 0 ? [] : prev));
+        setLoading(false);
+      }, 0);
       return;
     }
 
-    setLoading(true);
-    setError(null);
+    const timerId = setTimeout(() => {
+      setLoading(true);
+      setError(null);
 
-    API.get("/products", {
-      params: { search: query },
-    })
-      .then((response) => {
-        setResults(response.data);
+      API.get("/products", {
+        params: { search: query },
       })
-      .catch((err) => {
-        console.error("Ошибка при получении данных поиска:", err);
-        setError("Не удалось выполнить поиск. Ошибка сервера.");
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+        .then((response) => {
+          setResults(response.data);
+        })
+        .catch((err) => {
+          console.error("Ошибка при получении данных поиска:", err);
+          setError("Не удалось выполнить поиск. Ошибка сервера.");
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    }, 0);
+
+    return () => clearTimeout(timerId);
   }, [query]); // Зависимость: перезапускать поиск при изменении query в URL
 
   if (loading) {

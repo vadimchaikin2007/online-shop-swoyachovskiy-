@@ -24,12 +24,12 @@ function LiveSearchBar() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (query.trim() === "") {
-      setSuggestions([]);
-      return;
-    }
-
     const handler = setTimeout(async () => {
+      if (query.trim() === "") {
+        setSuggestions((prev) => (prev.length > 0 ? [] : prev));
+        return;
+      }
+
       try {
         // Указываем тип возвращаемых данных для API
         const response = await API.get<Product[]>("/products", {
