@@ -1,14 +1,14 @@
 // SearchBar.jsx
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function SearchBar() {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState<string>("");
   // Хук для программной навигации
   const navigate = useNavigate();
 
-  const handleSearch = (e) => {
+  function handleSearch (e: React.FormEvent<HTMLFormElement> ) {
     e.preventDefault(); // Предотвращаем перезагрузку страницы
     if (query.trim()) {
       // Перенаправляем на /search и передаем запрос как параметр URL
@@ -23,7 +23,7 @@ function SearchBar() {
         type="text"
         placeholder="Поиск по товарам..."
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
       />
       <button type="submit" style={{ marginLeft: "10px" }}>
         🔍

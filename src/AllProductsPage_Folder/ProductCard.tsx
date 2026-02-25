@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AddToCart from "../AddToCart.tsx";
-import { type Product } from "../api"; // Импортируем интерфейс
+import { type Product } from "../api"; 
 
-// Описываем, что компонент ПРИНИМАЕТ (Props)
+
 interface ProductCardProps {
   product: Product;
 }
