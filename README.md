@@ -5,6 +5,10 @@
 
 # Swoyachovskiy E-commerce Store (Fullstack)
 
+![Status: WIP](https://img.shields.io/badge/status-work%20in%20progress-orange)
+
+> **Note:** This project is under active development. The architecture, features, and tech stack are subject to frequent updates as I implement new functionality and optimizations.
+
 [🇷🇺 Русский](#russian) | [🇺🇸 English](#english)
 
 ---
